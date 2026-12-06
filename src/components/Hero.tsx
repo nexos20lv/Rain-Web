@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
+import type { LatestReleaseSummary } from "@/lib/github";
 import { RAIN_LINKS, useLanguage } from "@/lib/i18n";
 import { AppShowcase } from "./AppShowcase";
 import { TypewriterCycle, TypewriterOnce } from "./TypewriterText";
@@ -19,10 +20,27 @@ const TICKER_PHRASES = {
     "FLAC, ALAC, WAV & Opus · lecture locale pure.",
     "Zéro pub, zéro compte, pensé pour durer.",
   ],
+  ru: [
+    "Сейчас играет · тексты с точностью до миллисекунды.",
+    "FLAC, ALAC, WAV и Opus · чистое локальное воспроизведение.",
+    "Без рекламы и аккаунтов · создано для музыки.",
+  ],
 } as const;
 
-export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
+export function Hero({
+  hasHeroScreenshot,
+  latestRelease,
+}: {
+  hasHeroScreenshot: boolean;
+  latestRelease?: LatestReleaseSummary;
+}) {
   const { locale, t } = useLanguage();
+  const releaseLabel = latestRelease
+    ? `${latestRelease.tag} · Windows 10 / 11`
+    : t.hero.releasePill;
+  const downloadUrl = latestRelease?.downloadUrl ?? RAIN_LINKS.download;
+  const sizeUnit = locale === "fr" ? "Mo" : locale === "ru" ? "МБ" : "MB";
+  const sizeLabel = latestRelease ? `${latestRelease.sizeMb} ${sizeUnit}` : t.hero.ctaSize;
 
   return (
     <section className="relative pt-12 sm:pt-24 pb-16 sm:pb-28 px-4 sm:px-6">
@@ -37,7 +55,7 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
             className="inline-flex items-center gap-2 max-w-full px-3 py-1.5 sm:py-1 rounded-full border border-white/[0.08] bg-[#111419] text-[11px] sm:text-[12px] font-mono text-[#9aa3b2] hover:text-[#f2f4f7] hover:border-white/[0.16] transition-colors"
           >
             <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#b8cde4]" />
-            <span className="truncate">{t.hero.releasePill}</span>
+            <span className="truncate">{releaseLabel}</span>
             <ArrowUpRight className="w-3 h-3 shrink-0 text-[#5f6878]" />
           </Link>
         </motion.div>
@@ -83,7 +101,7 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
           className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-xs sm:max-w-none mx-auto"
         >
           <motion.a
-            href={RAIN_LINKS.download}
+            href={downloadUrl}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
@@ -92,7 +110,7 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
             <Download className="w-4 h-4 shrink-0" />
             <span className="whitespace-nowrap">{t.hero.ctaDownload}</span>
             <span className="text-[12px] font-mono text-[#0b0d10]/65 pl-1.5 border-l border-[#0b0d10]/15 whitespace-nowrap">
-              {t.hero.ctaSize}
+              {sizeLabel}
             </span>
           </motion.a>
 

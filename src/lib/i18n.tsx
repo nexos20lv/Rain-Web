@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
-export type Locale = "en" | "fr";
+export type Locale = "en" | "fr" | "ru";
 
 export const RAIN_LINKS = {
   download: "https://github.com/neizsql/rain/releases/latest/download/RainSetup.exe",
@@ -126,6 +126,10 @@ export const DICTIONARY = {
       smartscreenTitle: "Seeing “Windows protected your PC”?",
       smartscreenBody:
         "Rain isn't code-signed with an EV certificate yet. Click More info, then Run anyway — or build directly from source on GitHub.",
+      checksumLabel: "Installer SHA-256",
+      copy: "Copy",
+      copied: "Copied",
+      virustotal: "Check on VirusTotal",
     },
     faq: {
       tag: "/faq",
@@ -174,6 +178,8 @@ export const DICTIONARY = {
       subtitle: "Track every build, fix, and audio engine update shipped to Rain.",
       latestBadge: "Latest",
       viewOnGithub: "View release on GitHub",
+      downloadsLabel: "downloads",
+      directAssets: "Direct download",
       releases: [
         {
           version: "v2.0.0-alpha.2",
@@ -204,6 +210,7 @@ export const DICTIONARY = {
       heading: "Frequently asked questions",
       subtitle: "Everything about installation, SmartScreen, audio formats, and local storage.",
     },
+    backToTop: "Back to top",
   },
   fr: {
     nav: {
@@ -319,6 +326,10 @@ export const DICTIONARY = {
       smartscreenTitle: "Windows affiche « Windows a protégé votre ordinateur » ?",
       smartscreenBody:
         "Rain n'est pas encore signé avec un certificat payant. Clique sur Informations complémentaires puis Exécuter quand même — ou compile depuis GitHub.",
+      checksumLabel: "Empreinte SHA-256",
+      copy: "Copier",
+      copied: "Copié",
+      virustotal: "Vérifier sur VirusTotal",
     },
     faq: {
       tag: "/faq",
@@ -367,6 +378,8 @@ export const DICTIONARY = {
       subtitle: "Suis chaque mise à jour, correctif et amélioration du moteur audio de Rain.",
       latestBadge: "Dernière",
       viewOnGithub: "Voir la release sur GitHub",
+      downloadsLabel: "téléchargements",
+      directAssets: "Téléchargement direct",
       releases: [
         {
           version: "v2.0.0-alpha.2",
@@ -397,6 +410,207 @@ export const DICTIONARY = {
       heading: "Questions fréquentes",
       subtitle: "Tout savoir sur l'installation, SmartScreen, les formats audio et le stockage local.",
     },
+    backToTop: "Haut de page",
+  },
+  ru: {
+    nav: {
+      features: "Функции",
+      audio: "Аудио",
+      install: "Установка",
+      changelog: "Changelog",
+      faq: "FAQ",
+      github: "GitHub",
+      download: "Скачать",
+    },
+    hero: {
+      releasePill: "v2.0.0-alpha.2 · Windows 10 / 11",
+      titleLine1: "Аудиоплеер для ПК,",
+      titleLine2: "созданный для музыки.",
+      subtitle:
+        "Синхронные тексты, 10-полосный эквалайзер, lossless-звук и полноэкранная сцена — на Electron для Windows, без рекламы и аккаунтов.",
+      ctaDownload: "Скачать для Windows",
+      ctaSize: "128 МБ",
+      ctaGithub: "Исходный код",
+      metaLine: "Бесплатно · Без аккаунта · Автообновления каждые 4ч",
+      showcasePlaceholderTitle: "Добавьте скриншот Rain в public/images/rain-hero.png",
+      showcasePlaceholderHint:
+        "Активен интерактивный предпросмотр — он автоматически заменится вашим скриншотом Electron.",
+    },
+    features: {
+      tag: "/функции",
+      heading: "Построен вокруг вашей медиатеки.",
+      subtitle:
+        "У каждого элемента своя задача: точные тексты, прямой контроль эквалайзера, спокойные темы и полноэкранная 3D-сцена для нужной атмосферы.",
+      lyrics: {
+        index: "01 / ТЕКСТЫ",
+        title: "Построчные тексты с точностью до миллисекунды.",
+        body: "Читайте текст в аккуратной боковой панели или разверните на весь экран. Сдвигайте тайминг вперёд или назад на лету, если трек немного спешит или отстаёт.",
+        offsetLabel: "Сдвиг",
+      },
+      audio: {
+        index: "02 / АУДИОДВИЖОК",
+        title: "Десять полос, честный запас и lossless-форматы.",
+        body: "Настраивайте звучание 10-полосным эквалайзером, усилением баса, кроссфейдом и встроенным лимитером. Нативная поддержка Hi-Res и lossless без лишних кодеков.",
+        presetLabel: "Пресет",
+      },
+      stage: {
+        index: "02 / СЦЕНА И ТЕМЫ",
+        title: "Четыре темы и полноэкранная сцена.",
+        body: "Переключайтесь между Concrete, Night, Mist и Paper — или поставьте свои обои. В полноэкранном режиме 3D-обложка оживает с эффектами Aura, Дождь, Частицы или Полосы.",
+        themeLabel: "Тема",
+        stageLabel: "Сцена",
+      },
+      integration: {
+        index: "02 / СИСТЕМА",
+        title: "Discord Presence, тихие обновления, три языка.",
+        body: "Делитесь текущим треком в Discord Rich Presence с обложкой, выберите русский, английский или французский при первом запуске, и Rain сам проверит обновления каждые 4 часа.",
+        discordHeader: "Слушает Rain",
+        updateTitle: "Доступно обновление · v2.0.0-alpha.2",
+        updateAction: "Перезапустить",
+      },
+    },
+    privacy: {
+      tag: "/архитектура",
+      heading: "Никакого шума. Никаких подписок.",
+      subtitle:
+        "Ваша медиатека, плейлисты и настройки эквалайзера хранятся на вашем ПК — а не на чужих серверах.",
+      items: [
+        {
+          title: "0 € навсегда",
+          body: "Без тарифов, скрытых платных функций и пробных периодов. Всё доступно сразу после запуска.",
+        },
+        {
+          title: "Ноль рекламы",
+          body: "Никаких аудиовставок, рекламных баннеров и всплывающих предложений между треками.",
+        },
+        {
+          title: "Локально по умолчанию",
+          body: "Аккаунт не нужен. Плейлисты и настройки хранятся в %APPDATA%\\Rain даже после удаления.",
+        },
+        {
+          title: "Тихие автообновления",
+          body: "Проверяет GitHub Releases при запуске и каждые 4 часа, скачивает в фоне и ставится в один клик.",
+        },
+        {
+          title: "Готов к Hi-Res",
+          body: "FLAC, ALAC, WAV, AIFF, Opus, MP3, OGG и M4A с автоматическим отображением битности и частоты.",
+        },
+        {
+          title: "Открытый код",
+          body: "Изучайте исходный код на GitHub, проверяйте релизы или собирайте приложение локально сами.",
+        },
+      ],
+    },
+    install: {
+      tag: "/установка",
+      heading: "Готов к работе за десять секунд.",
+      subtitle:
+        "Права администратора не требуются. Установите один раз, и Rain будет обновляться сам.",
+      steps: [
+        {
+          num: "01",
+          title: "Скачайте RainSetup.exe",
+          body: "Загрузите актуальный установщик для Windows (128 МБ) напрямую с GitHub Releases.",
+        },
+        {
+          num: "02",
+          title: "Запустите установщик",
+          body: "Откройте файл и нажмите Установить. Установка в папку пользователя — без запроса UAC.",
+        },
+        {
+          num: "03",
+          title: "Укажите папку с музыкой",
+          body: "Выберите локальную библиотеку. Rain мгновенно проиндексирует треки и обложки.",
+        },
+      ],
+      smartscreenTitle: "Windows показывает «Система Windows защитила ваш компьютер»?",
+      smartscreenBody:
+        "Rain пока не подписан платным EV-сертификатом. Нажмите Подробнее, затем Выполнить в любом случае — или соберите из исходников на GitHub.",
+      checksumLabel: "Контрольная сумма SHA-256",
+      copy: "Копировать",
+      copied: "Скопировано",
+      virustotal: "Проверить на VirusTotal",
+    },
+    faq: {
+      tag: "/faq",
+      heading: "Частые вопросы.",
+      viewAll: "Все вопросы",
+      items: [
+        {
+          q: "Rain действительно бесплатный?",
+          a: "Да, полностью. Без регистрации, подписок, рекламы и платных ограничений.",
+        },
+        {
+          q: "Работает ли Rain на macOS или Linux?",
+          a: "Сейчас Rain разрабатывается и тестируется только для Windows 10 и Windows 11.",
+        },
+        {
+          q: "Как работают автообновления?",
+          a: "Rain проверяет новые версии при запуске и каждые 4 часа, скачивает их в фоне и показывает значок «Обновление готово», чтобы вы могли перезапустить плеер в удобный момент.",
+        },
+        {
+          q: "Где хранятся плейлисты и настройки?",
+          a: "Всё хранится локально в %APPDATA%\\Rain. Данные сохраняются даже при удалении приложения.",
+        },
+        {
+          q: "Как удалить Rain?",
+          a: "Откройте Параметры Windows → Приложения → Установленные приложения → Rain → Удалить.",
+        },
+      ],
+    },
+    cta: {
+      heading: "Нажмите play.",
+      subtitle: "Бесплатно для Windows 10 и 11. Без аккаунта.",
+      button: "Скачать Rain",
+      meta: "RainSetup.exe · 128 МБ",
+    },
+    footer: {
+      tagline: "Минималистичный аудиоплеер для Windows с синхронными текстами, 10-полосным эквалайзером и полноэкранной сценой.",
+      product: "Продукт",
+      resources: "Ресурсы",
+      credits: "Проект",
+      creditsNote: "От NeiZ, Walt & Interne · © 2026",
+      license: "Десктопный клиент с открытым кодом",
+    },
+    changelogPage: {
+      tag: "/changelog",
+      heading: "История версий",
+      subtitle: "Все сборки, исправления и обновления аудиодвижка Rain.",
+      latestBadge: "Последняя",
+      viewOnGithub: "Открыть релиз на GitHub",
+      downloadsLabel: "загрузок",
+      directAssets: "Прямая загрузка",
+      releases: [
+        {
+          version: "v2.0.0-alpha.2",
+          date: "Декабрь 2026",
+          title: "Улучшения 3D-сцены и фоновых обновлений",
+          notes: [
+            "Добавлена фоновая проверка обновлений каждые 4 часа с кнопкой быстрого перезапуска.",
+            "Улучшено освещение 3D-обложки в режимах Aura, Дождь, Частицы и Полосы.",
+            "Доработан запас лимитера 10-полосного эквалайзера на пресетах с усиленным басом.",
+            "Улучшен контраст тем Mist и Paper для текстов в боковой панели.",
+          ],
+        },
+        {
+          version: "v2.0.0-alpha.1",
+          date: "Ноябрь 2026",
+          title: "Переход на Electron и система из четырёх тем",
+          notes: [
+            "Добавлены темы Concrete, Night, Mist и Paper, а также поддержка пользовательских обоев.",
+            "Добавлена ручная настройка сдвига текста для каждого трека в панели и на полном экране.",
+            "Интеграция Discord Rich Presence с отображением текущей обложки альбома.",
+            "Выбор языка при первом запуске: французский, английский и русский.",
+          ],
+        },
+      ],
+    },
+    faqPage: {
+      tag: "/faq",
+      heading: "Частые вопросы",
+      subtitle: "Всё об установке, SmartScreen, аудиоформатах и локальном хранении.",
+    },
+    backToTop: "Наверх",
   },
 } as const;
 
@@ -419,8 +633,11 @@ function subscribeLocale(callback: () => void) {
 
 function getLocaleSnapshot(): Locale {
   const saved = window.localStorage.getItem("rain-locale");
-  if (saved === "fr" || saved === "en") return saved;
-  return navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
+  if (saved === "fr" || saved === "en" || saved === "ru") return saved;
+  const navLang = navigator.language.toLowerCase();
+  if (navLang.startsWith("fr")) return "fr";
+  if (navLang.startsWith("ru")) return "ru";
+  return "en";
 }
 
 function getLocaleServerSnapshot(): Locale {

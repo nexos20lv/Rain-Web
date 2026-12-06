@@ -11,24 +11,30 @@ const SCREENSHOTS = [
     src: "/images/rain-hero.jpg",
     labelEn: "Home",
     labelFr: "Accueil",
+    labelRu: "Главная",
     altEn: "Rain desktop music player — Home view with Daily Mixes and recently played",
     altFr: "Lecteur audio Rain — Vue Accueil avec Daily Mixes et titres récents",
+    altRu: "Аудиоплеер Rain — Главный экран с Daily Mix и недавними треками",
   },
   {
     id: "lyrics",
     src: "/images/rain-lyrics.jpg",
     labelEn: "Lyrics & Stage",
     labelFr: "Paroles & Scène",
+    labelRu: "Текст и сцена",
     altEn: "Rain desktop music player — Fullscreen stage with synced lyrics and rain overlay",
     altFr: "Lecteur audio Rain — Scène plein écran avec paroles synchronisées et effet pluie",
+    altRu: "Аудиоплеер Rain — Полноэкранная сцена с синхронным текстом и эффектом дождя",
   },
   {
     id: "artist",
     src: "/images/rain-artist.jpg",
     labelEn: "Artist",
     labelFr: "Artiste",
+    labelRu: "Исполнитель",
     altEn: "Rain desktop music player — Artist page with top songs and latest release",
     altFr: "Lecteur audio Rain — Page Artiste avec meilleurs titres et dernière sortie",
+    altRu: "Аудиоплеер Rain — Страница исполнителя с популярными треками и последним релизом",
   },
 ] as const;
 
@@ -112,7 +118,11 @@ export function AppShowcase({ hasHeroScreenshot }: { hasHeroScreenshot: boolean 
                   />
                 )}
                 <span className="relative z-10">
-                  {locale === "fr" ? item.labelFr : item.labelEn}
+                  {locale === "fr"
+                    ? item.labelFr
+                    : locale === "ru"
+                      ? item.labelRu
+                      : item.labelEn}
                 </span>
               </button>
             );
@@ -138,7 +148,13 @@ export function AppShowcase({ hasHeroScreenshot }: { hasHeroScreenshot: boolean 
           >
             <Image
               src={active.src}
-              alt={locale === "fr" ? active.altFr : active.altEn}
+              alt={
+                locale === "fr"
+                  ? active.altFr
+                  : locale === "ru"
+                    ? active.altRu
+                    : active.altEn
+              }
               width={1440}
               height={900}
               priority

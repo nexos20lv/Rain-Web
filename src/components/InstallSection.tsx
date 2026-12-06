@@ -1,12 +1,32 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ShieldAlert } from "lucide-react";
+import { ArrowUpRight, Check, Copy, ShieldAlert, ShieldCheck } from "lucide-react";
+import type { LatestReleaseSummary } from "@/lib/github";
 import { useLanguage } from "@/lib/i18n";
 
-export function InstallSection() {
+export function InstallSection({
+  latestRelease,
+}: {
+  latestRelease?: LatestReleaseSummary;
+}) {
   const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
+  const sha256 =
+    latestRelease?.sha256 ??
+    "543cfa498d0fee4f9e475f5e02e8bcdd5ab5c535a2f0da617f13ed3cb6b9db82";
+  const tag = latestRelease?.tag ?? "v2.0.0-alpha.2";
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(sha256);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   return (
     <section id="install" className="scroll-mt-20 px-4 sm:px-6 py-14 sm:py-20 md:py-28 border-t border-white/[0.08]">
@@ -66,6 +86,56 @@ export function InstallSection() {
               {t.install.smartscreenTitle}{" "}
             </span>
             {t.install.smartscreenBody}
+          </div>
+        </motion.div>
+
+        {/* Installer SHA-256 & VirusTotal verification */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-3 rounded-xl border border-white/[0.08] bg-[#0e1116]/95 px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-2 text-[12px] font-mono text-[#9aa3b2]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#b8cde4] shrink-0" />
+              <span className="text-[#f2f4f7] font-medium">{t.install.checksumLabel}</span>
+              <span className="text-[#5f6878]">· RainSetup.exe ({tag})</span>
+            </div>
+            <p className="font-mono text-[11.5px] sm:text-[12px] text-[#5f6878] break-all select-all">
+              {sha256}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-white/[0.1] bg-[#111419] hover:border-white/[0.2] text-[12px] font-mono text-[#f2f4f7] transition-colors cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#b8cde4]" />
+                  <span className="text-[#b8cde4]">{t.install.copied}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-[#9aa3b2]" />
+                  <span>{t.install.copy}</span>
+                </>
+              )}
+            </button>
+
+            <a
+              href={`https://www.virustotal.com/gui/file/${sha256}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 h-9 px-3 rounded-full border border-white/[0.1] bg-[#111419] hover:border-white/[0.2] text-[12px] font-mono text-[#b8cde4] hover:text-[#cdddf0] transition-colors"
+            >
+              <span>{t.install.virustotal}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </motion.div>
       </div>

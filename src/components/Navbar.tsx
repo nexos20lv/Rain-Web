@@ -38,6 +38,53 @@ export function Navbar() {
   const { locale, setLocale, t } = useLanguage();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<"features" | "install" | null>(null);
+
+  React.useEffect(() => {
+    if (pathname !== "/") return;
+
+    const ids = ["features", "install"] as const;
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visible.add(entry.target.id);
+          } else {
+            visible.delete(entry.target.id);
+          }
+        }
+        if (window.scrollY < 200) {
+          setActiveSection(null);
+        } else if (visible.has("install")) {
+          setActiveSection("install");
+        } else if (visible.has("features")) {
+          setActiveSection("features");
+        } else {
+          setActiveSection(null);
+        }
+      },
+      { rootMargin: "-25% 0px -45% 0px", threshold: 0 }
+    );
+
+    for (const el of elements) observer.observe(el);
+
+    const onScroll = () => {
+      if (window.scrollY < 200) setActiveSection(null);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname]);
 
   React.useEffect(() => {
     if (!mobileOpen) return;
@@ -49,8 +96,16 @@ export function Navbar() {
   }, [mobileOpen]);
 
   const navLinks = [
-    { href: "/#features", label: t.nav.features, active: false },
-    { href: "/#install", label: t.nav.install, active: false },
+    {
+      href: "/#features",
+      label: t.nav.features,
+      active: pathname === "/" && activeSection === "features",
+    },
+    {
+      href: "/#install",
+      label: t.nav.install,
+      active: pathname === "/" && activeSection === "install",
+    },
     { href: "/changelog", label: t.nav.changelog, active: pathname === "/changelog" },
     { href: "/faq", label: t.nav.faq, active: pathname === "/faq" },
   ];
@@ -112,7 +167,7 @@ export function Navbar() {
             aria-label="Language"
             className="inline-flex items-center h-11 sm:h-10 p-1 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08]"
           >
-            {(["fr", "en"] as const).map((code) => {
+            {(["fr", "en", "ru"] as const).map((code) => {
               const selected = locale === code;
               return (
                 <button
@@ -120,7 +175,7 @@ export function Navbar() {
                   type="button"
                   onClick={() => setLocale(code)}
                   aria-pressed={selected}
-                  className={`h-full inline-flex items-center justify-center px-3 sm:px-2.5 rounded-full text-[12px] font-mono uppercase transition-colors cursor-pointer ${
+                  className={`h-full inline-flex items-center justify-center px-2.5 rounded-full text-[12px] font-mono uppercase transition-colors cursor-pointer ${
                     selected
                       ? "bg-white/[0.12] text-[#f2f4f7]"
                       : "text-[#5f6878] hover:text-[#9aa3b2]"

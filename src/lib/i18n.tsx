@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useSyncExternalStore } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 export type Locale = "en" | "fr";
 
@@ -438,6 +438,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     window.localStorage.setItem("rain-locale", next);
     window.dispatchEvent(new Event("rain-locale-change"));
   };
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   return (
     <LanguageContext.Provider

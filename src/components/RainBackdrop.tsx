@@ -214,17 +214,32 @@ export function RainBackdrop() {
         }
       }
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && !document.hidden) {
+        animationId = window.requestAnimationFrame(drawFrame);
+      } else {
+        animationId = 0;
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (animationId) {
+          window.cancelAnimationFrame(animationId);
+          animationId = 0;
+        }
+      } else if (!prefersReducedMotion && !animationId) {
         animationId = window.requestAnimationFrame(drawFrame);
       }
     };
 
+    document.addEventListener("visibilitychange", onVisibilityChange);
     drawFrame();
 
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       if (animationId) window.cancelAnimationFrame(animationId);
     };
   }, [rawX, rawY]);
@@ -245,7 +260,7 @@ export function RainBackdrop() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[460px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(184,205,228,0.10)_0%,rgba(111,143,175,0.03)_45%,transparent_72%)] blur-2xl"
+        className="absolute -top-32 sm:-top-40 left-1/2 -translate-x-1/2 w-[min(900px,140vw)] h-[360px] sm:h-[460px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(184,205,228,0.10)_0%,rgba(111,143,175,0.03)_45%,transparent_72%)] blur-2xl"
       />
 
       {/* Cursor-following ambient slate spotlight */}

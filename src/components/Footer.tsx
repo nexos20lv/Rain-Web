@@ -17,11 +17,11 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="mt-auto border-t border-white/[0.08] bg-[#090b0e] px-4 sm:px-6 py-14 sm:py-16">
+    <footer className="mt-auto border-t border-white/[0.08] bg-[#090b0e] px-4 sm:px-6 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 md:gap-10 pb-10 sm:pb-12 border-b border-white/[0.08]">
           {/* Brand column */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="col-span-2 md:col-span-5 space-y-3 sm:space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5 text-[#f2f4f7]">
               <RainMark className="w-4 h-4 text-[#b8cde4]" />
               <span className="text-[15px] font-semibold tracking-[-0.01em]">Rain</span>
@@ -32,23 +32,23 @@ export function Footer() {
           </div>
 
           {/* Product column */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="col-span-1 md:col-span-2 space-y-2.5 sm:space-y-3">
             <div className="text-[12px] font-mono text-[#5f6878] uppercase tracking-wider">
               {t.footer.product}
             </div>
-            <ul className="space-y-2 text-[13px] text-[#9aa3b2]">
+            <ul className="space-y-1.5 md:space-y-2 text-[13px] text-[#9aa3b2]">
               <li>
-                <Link href="/#features" className="hover:text-[#f2f4f7] transition-colors">
+                <Link href="/#features" className="inline-block py-1 md:py-0 hover:text-[#f2f4f7] transition-colors">
                   {t.nav.features}
                 </Link>
               </li>
               <li>
-                <Link href="/#install" className="hover:text-[#f2f4f7] transition-colors">
+                <Link href="/#install" className="inline-block py-1 md:py-0 hover:text-[#f2f4f7] transition-colors">
                   {t.nav.install}
                 </Link>
               </li>
               <li>
-                <Link href="/changelog" className="hover:text-[#f2f4f7] transition-colors">
+                <Link href="/changelog" className="inline-block py-1 md:py-0 hover:text-[#f2f4f7] transition-colors">
                   {t.nav.changelog}
                 </Link>
               </li>
@@ -56,13 +56,13 @@ export function Footer() {
           </div>
 
           {/* Resources column */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="col-span-1 md:col-span-3 space-y-2.5 sm:space-y-3">
             <div className="text-[12px] font-mono text-[#5f6878] uppercase tracking-wider">
               {t.footer.resources}
             </div>
-            <ul className="space-y-2 text-[13px] text-[#9aa3b2]">
+            <ul className="space-y-1.5 md:space-y-2 text-[13px] text-[#9aa3b2]">
               <li>
-                <Link href="/faq" className="hover:text-[#f2f4f7] transition-colors">
+                <Link href="/faq" className="inline-block py-1 md:py-0 hover:text-[#f2f4f7] transition-colors">
                   {t.nav.faq}
                 </Link>
               </li>
@@ -71,7 +71,7 @@ export function Footer() {
                   href={RAIN_LINKS.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#f2f4f7] transition-colors"
+                  className="inline-block py-1 md:py-0 hover:text-[#f2f4f7] transition-colors"
                 >
                   GitHub
                 </a>
@@ -81,13 +81,13 @@ export function Footer() {
                   href={RAIN_LINKS.releases}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#f2f4f7] transition-colors"
+                  className="inline-block py-1 md:py-0 hover:text-[#f2f4f7] transition-colors"
                 >
                   Releases
                 </a>
               </li>
               <li>
-                <a href={RAIN_LINKS.download} className="hover:text-[#f2f4f7] transition-colors">
+                <a href={RAIN_LINKS.download} className="inline-block py-1 md:py-0 hover:text-[#f2f4f7] transition-colors">
                   RainSetup.exe
                 </a>
               </li>
@@ -95,34 +95,34 @@ export function Footer() {
           </div>
 
           {/* Project / Credits column */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="col-span-2 md:col-span-2 space-y-2.5 sm:space-y-3">
             <div className="text-[12px] font-mono text-[#5f6878] uppercase tracking-wider">
               {t.footer.credits}
             </div>
-            <ul className="space-y-2 text-[13px] text-[#9aa3b2]">
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-1.5 md:block md:space-y-2 text-[13px] text-[#9aa3b2]">
               <li>
                 <a
                   href={RAIN_LINKS.author}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#f2f4f7] transition-colors"
+                  className="inline-block py-1 md:py-0 hover:text-[#f2f4f7] transition-colors"
                 >
                   NeiZ
                 </a>
               </li>
-              <li className="text-[#5f6878]">{t.footer.license}</li>
+              <li className="text-[#5f6878] py-1 md:py-0">{t.footer.license}</li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] font-mono text-[#5f6878]">
+        <div className="pt-6 sm:pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] font-mono text-[#5f6878]">
           <span>{t.footer.creditsNote}</span>
           <a
             href={RAIN_LINKS.repo}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Rain on GitHub"
-            className="text-[#9aa3b2] hover:text-[#f2f4f7] transition-colors"
+            className="p-2 -m-2 text-[#9aa3b2] hover:text-[#f2f4f7] transition-colors"
           >
             <GithubIcon className="w-4 h-4" />
           </a>

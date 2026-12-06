@@ -39,6 +39,15 @@ export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  React.useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   const navLinks = [
     { href: "/#features", label: t.nav.features, active: false },
     { href: "/#install", label: t.nav.install, active: false },
@@ -47,7 +56,7 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full pt-4 px-4 sm:px-6 pointer-events-none">
+    <header className="sticky top-0 z-50 w-full pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none">
       <nav
         aria-label="Primary"
         className="mx-auto max-w-6xl flex items-center justify-between gap-2 pointer-events-auto"
@@ -55,14 +64,14 @@ export function Navbar() {
         {/* Left brand pill */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 h-10 px-4 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08] text-[#f2f4f7] hover:border-white/[0.16] transition-colors"
+          className="inline-flex items-center gap-2 sm:gap-2.5 h-11 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08] text-[#f2f4f7] hover:border-white/[0.16] transition-colors shrink-0"
         >
           <RainMark className="w-4 h-4 text-[#b8cde4]" />
           <span className="text-[14px] font-medium tracking-[-0.01em]">Rain</span>
         </Link>
 
         {/* Center segmented navigation pill */}
-        <div className="hidden md:flex items-center h-10 p-1 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08]">
+        <div className="hidden lg:flex items-center h-10 p-1 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08]">
           {navLinks.map((item) => (
             <Link
               key={item.href}
@@ -101,7 +110,7 @@ export function Navbar() {
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex items-center h-10 p-1 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08]"
+            className="inline-flex items-center h-11 sm:h-10 p-1 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08]"
           >
             {(["fr", "en"] as const).map((code) => {
               const selected = locale === code;
@@ -111,7 +120,7 @@ export function Navbar() {
                   type="button"
                   onClick={() => setLocale(code)}
                   aria-pressed={selected}
-                  className={`px-2.5 py-1 rounded-full text-[12px] font-mono uppercase transition-colors cursor-pointer ${
+                  className={`h-full inline-flex items-center justify-center px-3 sm:px-2.5 rounded-full text-[12px] font-mono uppercase transition-colors cursor-pointer ${
                     selected
                       ? "bg-white/[0.12] text-[#f2f4f7]"
                       : "text-[#5f6878] hover:text-[#9aa3b2]"
@@ -138,7 +147,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08] text-[#f2f4f7]"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#111419]/85 backdrop-blur-md border border-white/[0.08] text-[#f2f4f7] hover:border-white/[0.16] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -153,7 +162,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="md:hidden mx-auto max-w-6xl mt-2 p-3 rounded-2xl bg-[#111419]/95 backdrop-blur-xl border border-white/[0.08] pointer-events-auto"
+            className="lg:hidden mx-auto max-w-6xl mt-2 p-3 rounded-2xl bg-[#111419]/95 backdrop-blur-xl border border-white/[0.08] pointer-events-auto"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((item) => (
@@ -161,19 +170,40 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2.5 rounded-xl text-[14px] text-[#9aa3b2] hover:text-[#f2f4f7] hover:bg-white/[0.04] transition-colors"
+                  aria-current={item.active ? "page" : undefined}
+                  className={`min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[14px] transition-colors ${
+                    item.active
+                      ? "bg-white/[0.08] text-[#f2f4f7] font-medium"
+                      : "text-[#9aa3b2] hover:text-[#f2f4f7] hover:bg-white/[0.04]"
+                  }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {item.active && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#b8cde4]" />
+                  )}
                 </Link>
               ))}
-              <div className="h-px bg-white/[0.08] my-2" />
-              <a
-                href={RAIN_LINKS.download}
-                className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-[#b8cde4] text-[#0b0d10] text-[13px] font-medium"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>{t.hero.ctaDownload}</span>
-              </a>
+              <div className="sm:hidden h-px bg-white/[0.08] my-2" />
+              <div className="sm:hidden flex flex-col gap-2">
+                <a
+                  href={RAIN_LINKS.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full border border-white/[0.1] bg-white/[0.03] text-[#f2f4f7] text-[13px] font-medium hover:border-white/[0.2] transition-colors"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  <span>{t.nav.github}</span>
+                </a>
+                <a
+                  href={RAIN_LINKS.download}
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full bg-[#b8cde4] hover:bg-[#cdddf0] text-[#0b0d10] text-[13px] font-medium transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{t.hero.ctaDownload}</span>
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

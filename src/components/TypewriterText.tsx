@@ -1,6 +1,28 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
+
+function subscribeReducedMotion(callback: () => void) {
+  const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
+}
 
 export function TypewriterCycle({
   phrases,
@@ -18,15 +40,12 @@ export function TypewriterCycle({
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [charCount, setCharCount] = useState(0);
   const [deleting, setDeleting] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   const current = phrases[phraseIdx % phrases.length] ?? "";
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) {
+    if (reducedMotion) {
       return;
     }
 
@@ -46,15 +65,29 @@ export function TypewriterCycle({
     }
 
     return () => window.clearTimeout(timeoutId);
-  }, [charCount, deleting, current.length, phrases.length, typingSpeed, deletingSpeed, pauseMs]);
+  }, [
+    charCount,
+    deleting,
+    current.length,
+    phrases.length,
+    typingSpeed,
+    deletingSpeed,
+    pauseMs,
+    reducedMotion,
+  ]);
+
+  const staticText = phrases[0] ?? "";
+  const visibleText = reducedMotion ? staticText : current.slice(0, charCount);
 
   return (
     <span className={className}>
-      <span>{current.slice(0, charCount)}</span>
-      <span
-        aria-hidden="true"
-        className="inline-block w-[1.5px] h-[1em] align-[-0.14em] ml-0.5 bg-[#b8cde4] animate-pulse"
-      />
+      <span className="sr-only">{staticText}</span>
+      <span aria-hidden="true">
+        <span>{visibleText}</span>
+        {!reducedMotion && (
+          <span className="inline-block w-[1.5px] h-[1em] align-[-0.14em] ml-0.5 bg-[#b8cde4] animate-pulse" />
+        )}
+      </span>
     </span>
   );
 }
@@ -71,13 +104,10 @@ export function TypewriterOnce({
   className?: string;
 }) {
   const [count, setCount] = useState(0);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) {
+    if (reducedMotion) {
       return;
     }
 
@@ -98,19 +128,24 @@ export function TypewriterOnce({
       window.clearTimeout(startTimeout);
       if (intervalId) window.clearInterval(intervalId);
     };
-  }, [text, delayMs, speedMs]);
+  }, [text, delayMs, speedMs, reducedMotion]);
 
-  const done = count >= text.length;
+  const done = reducedMotion || count >= text.length;
+  const visibleText = reducedMotion ? text : text.slice(0, count);
 
   return (
-    <span className={className}>
-      <span>{text.slice(0, count)}</span>
-      {!done && (
-        <span
-          aria-hidden="true"
-          className="inline-block w-[2px] h-[0.85em] align-[-0.08em] ml-1 bg-[#b8cde4] animate-pulse"
-        />
-      )}
+    <span className={`relative inline-block ${className}`}>
+      <span className="sr-only">{text}</span>
+      {/* Reserve final bounding box so wrapping never causes vertical or horizontal layout shift */}
+      <span className="invisible" aria-hidden="true">
+        {text}
+      </span>
+      <span className="absolute inset-0" aria-hidden="true">
+        <span>{visibleText}</span>
+        {!done && (
+          <span className="inline-block w-[2px] h-[0.85em] align-[-0.08em] ml-1 bg-[#b8cde4] animate-pulse" />
+        )}
+      </span>
     </span>
   );
 }

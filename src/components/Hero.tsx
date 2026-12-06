@@ -25,7 +25,7 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
   const { locale, t } = useLanguage();
 
   return (
-    <section className="relative pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6">
+    <section className="relative pt-12 sm:pt-24 pb-16 sm:pb-28 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -34,11 +34,11 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
         >
           <Link
             href="/changelog"
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.08] bg-[#111419] text-[12px] font-mono text-[#9aa3b2] hover:text-[#f2f4f7] hover:border-white/[0.16] transition-colors"
+            className="inline-flex items-center gap-2 max-w-full px-3 py-1.5 sm:py-1 rounded-full border border-white/[0.08] bg-[#111419] text-[11px] sm:text-[12px] font-mono text-[#9aa3b2] hover:text-[#f2f4f7] hover:border-white/[0.16] transition-colors"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#b8cde4]" />
-            <span>{t.hero.releasePill}</span>
-            <ArrowUpRight className="w-3 h-3 text-[#5f6878]" />
+            <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#b8cde4]" />
+            <span className="truncate">{t.hero.releasePill}</span>
+            <ArrowUpRight className="w-3 h-3 shrink-0 text-[#5f6878]" />
           </Link>
         </motion.div>
 
@@ -46,7 +46,7 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7 text-[40px] sm:text-[58px] lg:text-[68px] font-semibold tracking-[-0.035em] leading-[1.03] text-[#f2f4f7]"
+          className="mt-6 sm:mt-7 text-[32px] sm:text-[56px] lg:text-[68px] font-semibold tracking-[-0.035em] leading-[1.08] sm:leading-[1.03] text-[#f2f4f7]"
         >
           {t.hero.titleLine1}
           <br />
@@ -62,7 +62,7 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.16 }}
-          className="mt-4 h-6 flex items-center justify-center text-[13px] font-mono text-[#b8cde4]/90"
+          className="mt-4 min-h-[2.625rem] sm:min-h-[1.5rem] flex items-center justify-center px-2 text-[12px] sm:text-[13px] leading-[1.4] font-mono text-[#b8cde4]/90"
         >
           <TypewriterCycle key={`${locale}-ticker`} phrases={TICKER_PHRASES[locale]} />
         </motion.div>
@@ -71,7 +71,7 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 mx-auto max-w-2xl text-[16px] sm:text-[18px] leading-[1.6] text-[#9aa3b2]"
+          className="mt-5 sm:mt-6 mx-auto max-w-2xl text-[15px] sm:text-[18px] leading-[1.6] text-[#9aa3b2]"
         >
           {t.hero.subtitle}
         </motion.p>
@@ -80,18 +80,18 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-3"
+          className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-xs sm:max-w-none mx-auto"
         >
           <motion.a
             href={RAIN_LINKS.download}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            className="inline-flex items-center gap-2.5 h-11 px-6 rounded-full bg-[#b8cde4] hover:bg-[#cdddf0] text-[#0b0d10] text-[14px] font-medium tracking-[-0.01em] transition-colors"
+            className="inline-flex items-center justify-center gap-2.5 h-12 sm:h-11 px-5 sm:px-6 rounded-full bg-[#b8cde4] hover:bg-[#cdddf0] text-[#0b0d10] text-[14px] font-medium tracking-[-0.01em] transition-colors"
           >
-            <Download className="w-4 h-4" />
-            <span>{t.hero.ctaDownload}</span>
-            <span className="text-[12px] font-mono text-[#0b0d10]/65 pl-1.5 border-l border-[#0b0d10]/15">
+            <Download className="w-4 h-4 shrink-0" />
+            <span className="whitespace-nowrap">{t.hero.ctaDownload}</span>
+            <span className="text-[12px] font-mono text-[#0b0d10]/65 pl-1.5 border-l border-[#0b0d10]/15 whitespace-nowrap">
               {t.hero.ctaSize}
             </span>
           </motion.a>
@@ -103,10 +103,10 @@ export function Hero({ hasHeroScreenshot }: { hasHeroScreenshot: boolean }) {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full border border-white/[0.1] bg-[#111419]/90 hover:border-white/[0.2] text-[#f2f4f7] text-[14px] font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 h-12 sm:h-11 px-5 rounded-full border border-white/[0.1] bg-[#111419]/90 hover:border-white/[0.2] text-[#f2f4f7] text-[14px] font-medium transition-colors"
           >
             <span>{t.hero.ctaGithub}</span>
-            <ArrowUpRight className="w-4 h-4 text-[#9aa3b2]" />
+            <ArrowUpRight className="w-4 h-4 text-[#9aa3b2] shrink-0" />
           </motion.a>
         </motion.div>
 

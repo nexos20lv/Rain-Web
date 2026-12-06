@@ -40,6 +40,11 @@ body {
   color: #f2f4f7;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-rain);
+  outline-offset: 2px;
+}
+
 /* Native <details> accordion styling per Modern Web Guidance */
 .rain-faq details > summary {
   list-style: none;

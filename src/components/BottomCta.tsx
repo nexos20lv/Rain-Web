@@ -1,0 +1,51 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import { Download } from "lucide-react";
+import { RAIN_LINKS, useLanguage } from "@/lib/i18n";
+import { RainMark } from "./Navbar";
+
+export function BottomCta() {
+  const { t } = useLanguage();
+
+  return (
+    <section className="relative overflow-hidden border-t border-white/[0.08] px-4 sm:px-6 py-24 sm:py-32">
+      {/* Subtle breathing watermark mark */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ y: [-6, 6, -6], opacity: [0.025, 0.05, 0.025] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
+        <RainMark className="w-80 h-80 text-[#b8cde4]" />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="relative mx-auto max-w-2xl text-center space-y-5"
+      >
+        <h2 className="text-[36px] sm:text-[52px] font-semibold tracking-[-0.035em] leading-[1.06] text-[#f2f4f7]">
+          {t.cta.heading}
+        </h2>
+        <p className="text-[16px] sm:text-[17px] text-[#9aa3b2]">{t.cta.subtitle}</p>
+        <div className="pt-2 flex flex-col items-center gap-3">
+          <motion.a
+            href={RAIN_LINKS.download}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="inline-flex items-center gap-2.5 h-11 px-7 rounded-full bg-[#b8cde4] hover:bg-[#cdddf0] text-[#0b0d10] text-[14px] font-medium tracking-[-0.01em] transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            <span>{t.cta.button}</span>
+          </motion.a>
+          <span className="text-[12px] font-mono text-[#5f6878]">{t.cta.meta}</span>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
